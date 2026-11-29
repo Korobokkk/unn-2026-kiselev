@@ -3,6 +3,8 @@
 import logging
 import os
 from pizza_bot import Clock, Dispatcher, TelegramMessenger, SystemClock, Storage, SqliteStorage
+from long_polling import start_long_polling
+
 logger= logging.getLogger(__name__)
 
 def main()-> None:
@@ -18,11 +20,13 @@ def main()-> None:
         migrations_dir=os.environ.get("MIGRATIONS_DIR", "migrations"),
     )
     clock: Clock = SystemClock() # noqa: F841
-    dispather = Dispatcher(messenger=messenger)
-    dispather.add_handlers()
+    dispatcher = Dispatcher(messenger=messenger)
+    dispatcher.add_handlers()
 
-    # TODO: <> # noqa: TD003,TD002,FIX002
-    ...
+    try:
+        start_long_polling(dispatcher, messenger)
+    except KeyboardInterrupt:
+        logger.info("Bye!")
 
 if __name__ == "__main__":
     main()

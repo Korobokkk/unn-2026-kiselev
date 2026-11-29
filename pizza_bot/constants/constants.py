@@ -1,2 +1,3 @@
 """Constants."""
 REQUEST_TIMEOUT = 40
+RETRY_DELAY = 5

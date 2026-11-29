@@ -6,7 +6,7 @@ import json
 from pizza_bot import Messenger
 from typing import Any
 
-from pizza_bot import REQUEST_TIMEOUT
+from pizza_bot.constants import REQUEST_TIMEOUT
 
 class TelegramMessenger(Messenger):
     """Telegram messenger class implementation."""
@@ -29,6 +29,14 @@ class TelegramMessenger(Messenger):
         """Send a sticker to the specified chat on Telegram."""
         sticker: dict[str, Any] = self._request("sendSticker", params)
         return sticker
+
+    def answer_callback_query(self, **params: object) -> dict[str, Any]:
+        """Answer callback query to telegram api."""
+        return self._request("answerCallbackQuery", params)
+
+    def delete_message(self, **params: object) -> dict[str, Any]:
+        """Delete message from telegram api."""
+        return self._request("deleteMessage", params)
 
     def _request(self, method: str, params: dict[str, object]) -> dict[str, Any]:
         """Make a request to the Telegram API."""

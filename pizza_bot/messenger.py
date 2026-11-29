@@ -20,3 +20,13 @@ class Messenger(ABC):
     def send_sticker(self, **params: object) -> dict[str, Any]:
         """Send a sticker to the specified chat."""
         pass
+
+    @abstractmethod
+    def answer_callback_query(self, **params: object) -> dict[str, Any]:
+        """Answer callback query through messenger."""
+        pass
+
+    @abstractmethod
+    def delete_message(self, **params: object) -> dict[str, Any]:
+        """Delete message through messenger."""
+        pass

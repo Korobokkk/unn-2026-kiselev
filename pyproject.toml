@@ -20,6 +20,7 @@ ignore =[
     "FBT001",
     "D401",
     "I001",
+    "RUF001",
 ]
 
 [dependency-groups]

@@ -128,6 +128,15 @@ class SqliteStorage(Storage):
         )
         self._connection.commit()
 
+    def _migrate(self, migrations_dir: str) -> None:
+        names = sorted(
+            name for name in os.listdir(migrations_dir) if name.endswith(".sql")
+        )
+        for name in names:
+            with open(os.path.join(migrations_dir, name), encoding="utf-8") as sql_file:
+                self._connection.executescript(sql_file.read())
+
+
 def _user_from_row(row: sqlite3.Row) -> User:
     """Get user from row db."""
     return User(

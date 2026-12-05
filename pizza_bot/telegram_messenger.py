@@ -3,7 +3,7 @@
 import urllib.request as urreq
 import json
 
-from pizza_bot import Messenger
+from pizza_bot.messenger import Messenger
 from typing import Any
 
 from pizza_bot.constants import REQUEST_TIMEOUT

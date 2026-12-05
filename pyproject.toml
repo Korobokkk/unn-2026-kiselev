@@ -21,6 +21,9 @@ ignore =[
     "D401",
     "I001",
     "RUF001",
+    "PTH118",
+    "PTH123",
+    "PTH208",
 ]
 
 [dependency-groups]

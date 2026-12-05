@@ -1,9 +1,12 @@
 """Ensure user module."""
 
 from typing import Any
+from pizza_bot.clock import Clock
+from pizza_bot.messenger import Messenger
+from pizza_bot.storage import Storage
+from pizza_bot.handlers.handlers import Handler, HandlerStatus
 from pizza_bot.catalog import WAITING_FOR_PIZZA_TYPE
-from pizza_bot import Clock, Messenger, Storage, Handler, HandlerStatus
-from telegram_update import telegram_user
+from pizza_bot.telegram_update import telegram_user
 
 class EnsureUserHandler(Handler):
     """Ensure user Handler."""

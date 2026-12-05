@@ -2,7 +2,10 @@
 
 from typing import Any
 
-from pizza_bot import Handler,HandlerStatus, Clock, Messenger, Storage
+from pizza_bot.clock import Clock
+from pizza_bot.messenger import Messenger
+from pizza_bot.storage import Storage
+from pizza_bot.handlers.handlers import Handler, HandlerStatus
 
 class UpdateLoggerHandler(Handler):
     """UpdateLoggerHandler."""

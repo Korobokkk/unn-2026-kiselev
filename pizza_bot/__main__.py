@@ -2,8 +2,12 @@
 
 import logging
 import os
-from pizza_bot import Clock, Dispatcher, TelegramMessenger, SystemClock, Storage, SqliteStorage
-from long_polling import start_long_polling
+from pizza_bot.clock import Clock, SystemClock
+from pizza_bot.dispatcher import Dispatcher
+from pizza_bot.telegram_messenger import TelegramMessenger
+from pizza_bot.storage import Storage
+from pizza_bot.sqllite3_storage import SqliteStorage
+from pizza_bot.long_polling import start_long_polling
 
 logger= logging.getLogger(__name__)
 

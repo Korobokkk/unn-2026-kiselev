@@ -3,7 +3,8 @@
 from abc import ABC, abstractmethod
 from enum import Enum, auto
 from typing import Any
-from pizza_bot import Messenger, Storage
+from pizza_bot.messenger import Messenger
+from pizza_bot.storage import Storage
 
 
 class HandlerStatus(Enum):

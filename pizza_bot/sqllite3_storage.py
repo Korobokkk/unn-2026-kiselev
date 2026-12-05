@@ -1,5 +1,5 @@
 """SQLite3 storage file."""
-from pizza_bot import User, Storage
+from pizza_bot.storage import User, Storage
 
 import json
 import os

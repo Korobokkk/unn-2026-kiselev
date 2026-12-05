@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from catalog import (
+from pizza_bot.catalog import (
     DRINK_PROMPT,
     DRINKS,
     FINISHED,
@@ -10,9 +10,12 @@ from catalog import (
     choice,
     format_order,
 )
-from pizza_bot import Clock, Messenger, Storage, Handler, HandlerStatus
-from handlers.reply import acknowledge, drop_keyboard, remembered_order, send_menu
-from telegram_update import callback_data, chat_id, telegram_user, telegram_user_id
+from pizza_bot.clock import Clock
+from pizza_bot.messenger import Messenger
+from pizza_bot.storage import Storage
+from pizza_bot.handlers.handlers import Handler, HandlerStatus
+from pizza_bot.handlers.reply import acknowledge, drop_keyboard, remembered_order, send_menu
+from pizza_bot.telegram_update import callback_data, chat_id, telegram_user, telegram_user_id
 
 
 class PizzaDrinkHandler(Handler):

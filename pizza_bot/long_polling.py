@@ -3,7 +3,8 @@
 import logging
 import time
 
-from pizza_bot import Dispatcher, Messenger
+from pizza_bot.dispatcher import Dispatcher
+from pizza_bot.dispatcher import Messenger
 from pizza_bot.constants import RETRY_DELAY
 
 logger = logging.getLogger(__name__)

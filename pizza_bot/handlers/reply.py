@@ -2,9 +2,10 @@
 
 from typing import Any
 
-from catalog import inline_keyboard
-from pizza_bot import Messenger, Storage
-from telegram_update import callback_message_id, callback_query_id, chat_id
+from pizza_bot.catalog import inline_keyboard
+from pizza_bot.messenger import Messenger
+from pizza_bot.storage import Storage
+from pizza_bot.telegram_update import callback_message_id, callback_query_id, chat_id
 
 
 def send_menu(

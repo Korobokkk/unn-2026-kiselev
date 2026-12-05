@@ -11,6 +11,8 @@ from typing import Any
 from pizza_bot.constants import REQUEST_TIMEOUT
 
 logger = logging.getLogger(__name__)
+
+
 class TelegramMessenger(Messenger):
     """Telegram messenger class implementation."""
 
@@ -52,7 +54,11 @@ class TelegramMessenger(Messenger):
 
         try:
             with urreq.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
-                return json.loads(response.read())
+                result = json.loads(response.read())
+                if not isinstance(result, dict):
+                    raise TypeError("Telegram API response must be a JSON object")
+
+                return result
 
         except urllib.error.HTTPError as error:
             error_body = error.read().decode("utf-8")
@@ -62,4 +68,3 @@ class TelegramMessenger(Messenger):
                 error_body,
             )
             raise
-

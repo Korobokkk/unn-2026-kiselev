@@ -8,12 +8,13 @@ from pizza_bot.handlers.handlers import Handler, HandlerStatus
 from pizza_bot.catalog import WAITING_FOR_PIZZA_TYPE
 from pizza_bot.telegram_update import telegram_user
 
+
 class EnsureUserHandler(Handler):
     """Ensure user Handler."""
 
     def __init__(self, clock: Clock) -> None:
         """Init function."""
-        self._clock= clock
+        self._clock = clock
 
     def can_handle(self, update: dict[str, Any], _state: str | None) -> bool:
         """Get handle function."""
@@ -58,7 +59,7 @@ def _profile(update: dict[str, Any]) -> tuple[int, str, str | None, str | None]:
         raise RuntimeError("update has no telegram user")
     user_id = user.get("id")
     if not isinstance(user_id, int):
-        raise RuntimeError("update has no telegram user id") # noqa: TRY004
+        raise RuntimeError("update has no telegram user id")  # noqa: TRY004
     first_name = user.get("first_name")
     return (
         user_id,

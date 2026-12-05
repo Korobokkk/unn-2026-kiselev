@@ -1,3 +1,8 @@
+[project]
+name = "tg-bots"
+version = "0.1.0"
+requires-python = ">=3.14"
+
 [tool.ruff.lint]
 select = ["ALL"]
 ignore =[
@@ -25,6 +30,7 @@ ignore =[
     "PTH123",
     "PTH208",
     "RUF100",
+    "TC002",
 ]
 
 [dependency-groups]
@@ -36,9 +42,9 @@ dev = [
 ]
 
 [tool.mypy]
-files = ["new_bot"]
+files = ["echo_bot", "pizza_bot"]
 
-exclude = ["tests/","\\.venv/"]
+exclude = ["\\.venv/"]
 check_untyped_defs = true
 disallow_untyped_defs = true
 warn_return_any = true

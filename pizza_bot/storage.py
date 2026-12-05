@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any
 
+
 @dataclass(frozen=True)
 class User:
     """User class."""
@@ -23,7 +24,7 @@ class Storage(ABC):
     """Storage class."""
 
     @abstractmethod
-    def add_update(self, update: dict[str, Any], created_at: int)-> None:
+    def add_update(self, update: dict[str, Any], created_at: int) -> None:
         """Add update function."""
         pass
 
@@ -33,7 +34,7 @@ class Storage(ABC):
         pass
 
     @abstractmethod
-    def create_user( # noqa: PLR0913, PLR0917
+    def create_user(  # noqa: PLR0913, PLR0917
         self,
         telegram_user_id: int,
         telegram_first_name: str,

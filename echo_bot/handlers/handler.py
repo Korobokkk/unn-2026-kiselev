@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from enum import Enum, auto
 from typing import Any
 
-from new_bot.messenger import Messenger
+from echo_bot.messenger import Messenger
 
 
 class HandlerStatus(Enum):

@@ -26,10 +26,10 @@ logs:
 
 
 ruff-cs-check:
-	uv run ruff format --check new_bot tests/
+	uv run ruff format echo_bot pizza_bot tests/
 
 ruff-linter-check:
-	uv run ruff check new_bot tests/
+	uv run ruff check echo_bot pizza_bot tests/
 
 mypy-check:
 	uv run mypy

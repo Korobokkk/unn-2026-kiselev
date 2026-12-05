@@ -6,7 +6,7 @@ from typing import Any
 
 REQUEST_TIMEOUT = 40
 
-from new_bot.messenger import Messenger
+from echo_bot.messenger import Messenger
 
 
 class TelegramMessenger(Messenger):

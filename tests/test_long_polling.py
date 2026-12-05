@@ -5,9 +5,9 @@ from typing import Any
 
 from .fake import Fake
 
-from new_bot.dispatcher import Dispatcher
-from new_bot.long_polling import poll_once
-from new_bot.messenger import Messenger
+from echo_bot.dispatcher import Dispatcher
+from echo_bot.long_polling import poll_once
+from echo_bot.messenger import Messenger
 
 
 class PollOnceTest(unittest.TestCase):
@@ -23,8 +23,8 @@ class PollOnceTest(unittest.TestCase):
                 "text": "Hello world",
             },
         }
-        requested = []
-        dispatched = []
+        requested: list[dict[str, Any]] = []
+        dispatched: list[dict[str, Any]] = []
 
         def fake_get_updates(**params: Any) -> list[dict[str, Any]]:
             """Fake get_updates method that records the request parameters and returns a single update."""

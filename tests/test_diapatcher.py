@@ -5,10 +5,10 @@ from typing import Any
 
 from .fake import Fake
 
-from new_bot.dispatcher import Dispatcher
-from new_bot.handlers.message_sticker import MessageStickerHandler
-from new_bot.handlers.message_text import MessageTextHandler
-from new_bot.messenger import Messenger
+from echo_bot.dispatcher import Dispatcher
+from echo_bot.handlers.message_sticker import MessageStickerHandler
+from echo_bot.handlers.message_text import MessageTextHandler
+from echo_bot.messenger import Messenger
 
 
 class DispatcherRoutingTest(unittest.TestCase):

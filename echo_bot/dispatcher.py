@@ -2,8 +2,8 @@
 
 from typing import Any
 
-from new_bot.handlers.handler import Handler, HandlerStatus
-from new_bot.messenger import Messenger
+from echo_bot.handlers.handler import Handler, HandlerStatus
+from echo_bot.messenger import Messenger
 
 
 class Dispatcher:

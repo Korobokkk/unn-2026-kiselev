@@ -3,10 +3,10 @@
 import logging
 import os
 
-from new_bot.dispatcher import Dispatcher
-from new_bot.handlers import get_handlers
-from new_bot.long_polling import start_long_polling
-from new_bot.telegram_messenger import TelegramMessenger
+from echo_bot.dispatcher import Dispatcher
+from echo_bot.handlers import get_handlers
+from echo_bot.long_polling import start_long_polling
+from echo_bot.telegram_messenger import TelegramMessenger
 
 logger = logging.getLogger(__name__)
 

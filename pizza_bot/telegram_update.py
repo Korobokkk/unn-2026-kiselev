@@ -2,6 +2,7 @@
 
 from typing import Any
 
+
 def telegram_user(update: dict[str, Any]) -> dict[str, Any] | None:
     """Return tg user."""
     message = update.get("message")

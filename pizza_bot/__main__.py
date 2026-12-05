@@ -7,7 +7,7 @@ from pizza_bot.clock import Clock, SystemClock
 from pizza_bot.dispatcher import Dispatcher
 from pizza_bot.telegram_messenger import TelegramMessenger
 from pizza_bot.storage import Storage
-from pizza_bot.sqllite3_storage import SqliteStorage
+from pizza_bot.sqlite_storage import SqliteStorage
 from pizza_bot.long_polling import start_long_polling
 
 logger= logging.getLogger(__name__)
@@ -18,7 +18,7 @@ def main()-> None:
 
     messenger = TelegramMessenger( # noqa: RUF100
         token=os.environ["TELEGRAM_TOKEN"],
-        base_url=os.environ["TELEGRAM_BASE_URL"],
+        base_url=os.environ.get("TELEGRAM_BASE_URL", "https://api.telegram.org/"),
     )
     storage: Storage = SqliteStorage( # noqa: F841
         path=os.environ.get("DATABASE_PATH", "database.sqlite"),

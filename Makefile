@@ -1,5 +1,5 @@
-IMAGE=echo_tg_bot
-CONTAINER=curr_echo_tg_bot
+IMAGE=pizza_bot:latest
+CONTAINER=pizza_bot
 ENV=new_bot/.env
 
 .PHONY: install build run stop logs ruff-cs-check ruff-linter-check mypy-check test pre-commit

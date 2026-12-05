@@ -2,6 +2,7 @@
 
 import logging
 import os
+from pizza_bot.handlers import get_handlers
 from pizza_bot.clock import Clock, SystemClock
 from pizza_bot.dispatcher import Dispatcher
 from pizza_bot.telegram_messenger import TelegramMessenger
@@ -24,8 +25,8 @@ def main()-> None:
         migrations_dir=os.environ.get("MIGRATIONS_DIR", "migrations"),
     )
     clock: Clock = SystemClock() # noqa: F841
-    dispatcher = Dispatcher(messenger=messenger)
-    dispatcher.add_handlers()
+    dispatcher = Dispatcher(messenger, storage)
+    dispatcher.add_handlers(*get_handlers(clock))
 
     try:
         start_long_polling(dispatcher, messenger)

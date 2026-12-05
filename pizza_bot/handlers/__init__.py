@@ -19,7 +19,7 @@ __all__ = [
     ]
 
 
-def get_hanlers(clock: Clock) -> list[Handler]:
+def get_handlers(clock: Clock) -> list[Handler]:
     """Get list handlers."""
     return [
         UpdateLoggerHandler(clock),

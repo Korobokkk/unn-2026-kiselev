@@ -14,9 +14,9 @@ def poll_once(dispatcher: Dispatcher, messenger: Messenger, offset: int) -> int:
     """Poll for updates once and dispatch them."""
     updates = messenger.get_updates(
         offset=offset,
-        limit=67,
+        limit=10,
         timeout=30,
-        allowed_updates=["message"],
+        allowed_updates=["message", "callback_query"],
     )
     for update in updates:
         offset = max(offset, update["update_id"] + 1)

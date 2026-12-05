@@ -1,7 +1,9 @@
 """Telegram messenger implementation."""
 
+from asyncio.log import logger
 import urllib.request as urreq
 import json
+import urllib.error
 
 from pizza_bot.messenger import Messenger
 from typing import Any
@@ -46,9 +48,17 @@ class TelegramMessenger(Messenger):
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urreq.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
-            payload: dict[str, Any] = json.loads(response.read())
 
-        if not payload["ok"]:
-            raise RuntimeError(payload.get("description"))
-        return payload
+        try:
+            with urreq.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+                return json.loads(response.read())
+
+        except urllib.error.HTTPError as error:
+            error_body = error.read().decode("utf-8")
+            logger.error(
+                "Telegram API error: HTTP %s, response: %s",
+                error.code,
+                error_body,
+            )
+            raise
+

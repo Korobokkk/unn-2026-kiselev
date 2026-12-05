@@ -1,6 +1,6 @@
 """Telegram messenger implementation."""
 
-from asyncio.log import logger
+import logging
 import urllib.request as urreq
 import json
 import urllib.error
@@ -10,6 +10,7 @@ from typing import Any
 
 from pizza_bot.constants import REQUEST_TIMEOUT
 
+logger = logging.getLogger(__name__)
 class TelegramMessenger(Messenger):
     """Telegram messenger class implementation."""
 

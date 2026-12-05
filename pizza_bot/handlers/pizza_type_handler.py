@@ -45,8 +45,11 @@ class PizzaTypeHandler(Handler):
         """Handle function."""
         user_id = telegram_user_id(update)
         target_chat = chat_id(update)
+
         if user_id is None or target_chat is None:
             return HandlerStatus.STOP
+
+        acknowledge(update, messenger)
         drop_keyboard(update, messenger)
         if _message_text(update) == "/start" or state == FINISHED:
             storage.save_order(
@@ -56,7 +59,6 @@ class PizzaTypeHandler(Handler):
                 updated_at=self._clock.now(),
             )
             send_menu(messenger, target_chat, PIZZA_PROMPT, PIZZAS)
-            acknowledge(update, messenger)
             return HandlerStatus.STOP
         selected = choice(PIZZAS, callback_data(update))
         if selected is not None:
@@ -67,10 +69,8 @@ class PizzaTypeHandler(Handler):
                 updated_at=self._clock.now(),
             )
             send_menu(messenger, target_chat, SIZE_PROMPT, SIZES)
-            acknowledge(update, messenger)
             return HandlerStatus.STOP
         send_menu(messenger, target_chat, PIZZA_PROMPT, PIZZAS)
-        acknowledge(update, messenger)
         return HandlerStatus.STOP
 
 

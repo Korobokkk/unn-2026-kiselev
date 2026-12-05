@@ -41,6 +41,7 @@ class PizzaDrinkHandler(Handler):
         target_chat = chat_id(update)
         if user_id is None or target_chat is None:
             return HandlerStatus.STOP
+        acknowledge(update, messenger)
         drop_keyboard(update, messenger)
         selected = choice(DRINKS, callback_data(update))
         if selected is not None:
@@ -53,8 +54,6 @@ class PizzaDrinkHandler(Handler):
                 updated_at=self._clock.now(),
             )
             messenger.send_message(chat_id=target_chat, text=format_order(order))
-            acknowledge(update, messenger)
             return HandlerStatus.STOP
         send_menu(messenger, target_chat, DRINK_PROMPT, DRINKS)
-        acknowledge(update, messenger)
         return HandlerStatus.STOP

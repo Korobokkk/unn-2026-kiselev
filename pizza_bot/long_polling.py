@@ -4,7 +4,7 @@ import logging
 import time
 
 from pizza_bot.dispatcher import Dispatcher
-from pizza_bot.dispatcher import Messenger
+from pizza_bot.messenger import Messenger
 from pizza_bot.constants import RETRY_DELAY
 
 logger = logging.getLogger(__name__)
@@ -18,9 +18,16 @@ def poll_once(dispatcher: Dispatcher, messenger: Messenger, offset: int) -> int:
         timeout=30,
         allowed_updates=["message", "callback_query"],
     )
+
     for update in updates:
-        offset = max(offset, update["update_id"] + 1)
+        update_id = update["update_id"]
+        logger.info("Processing update_id=%s", update_id)
+
         dispatcher.dispatch(update)
+
+        offset = update_id + 1
+        logger.info("Successfully processed update_id=%s", update_id)
+
     return offset
 
 

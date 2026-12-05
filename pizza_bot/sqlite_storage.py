@@ -1,4 +1,5 @@
 """SQLite3 storage file."""
+
 from pizza_bot.storage import User, Storage
 
 import json
@@ -6,14 +7,15 @@ import os
 import sqlite3
 from typing import Any
 
+
 class SqliteStorage(Storage):
     """SQLite storage class."""
 
     def __init__(self, path: str, migrations_dir: str) -> None:
         """Init SQLite."""
-        parent = os.path.dirname(path) # noqa: PTH120
+        parent = os.path.dirname(path)  # noqa: PTH120
         if parent:
-            os.makedirs(parent, exist_ok=True) # noqa: PTH103
+            os.makedirs(parent, exist_ok=True)  # noqa: PTH103
         self._connection = sqlite3.connect(path)
         self._connection.row_factory = sqlite3.Row
         self._migrate(migrations_dir)
@@ -41,7 +43,7 @@ class SqliteStorage(Storage):
             return None
         return _user_from_row(row)
 
-    def create_user( # noqa: PLR0913,PLR0917
+    def create_user(  # noqa: PLR0913,PLR0917
         self,
         telegram_user_id: int,
         telegram_first_name: str,
@@ -129,9 +131,7 @@ class SqliteStorage(Storage):
         self._connection.commit()
 
     def _migrate(self, migrations_dir: str) -> None:
-        names = sorted(
-            name for name in os.listdir(migrations_dir) if name.endswith(".sql")
-        )
+        names = sorted(name for name in os.listdir(migrations_dir) if name.endswith(".sql"))
         for name in names:
             with open(os.path.join(migrations_dir, name), encoding="utf-8") as sql_file:
                 self._connection.executescript(sql_file.read())
@@ -151,22 +151,27 @@ def _user_from_row(row: sqlite3.Row) -> User:
         order=_parse_order(_cell_str(row, "order")),
     )
 
+
 def _cell(row: sqlite3.Row, name: str) -> object:
     """Returns a value from a database row by column name."""
     return row[name]
+
 
 def _cell_int(row: sqlite3.Row, name: str) -> int:
     """Returns a database row by column name as an integer."""
     return int(str(_cell(row, name)))
 
+
 def _cell_str(row: sqlite3.Row, name: str) -> str:
     """Returns a database row by column name as an integer."""
     return str(_cell(row, name))
 
+
 def _cell_optional_str(row: sqlite3.Row, name: str) -> str | None:
     """Returns a database row value as a string or None."""
     value = _cell(row, name)
-    return  None if value is None else str(value)
+    return None if value is None else str(value)
+
 
 def _parse_order(payload: str) -> dict[str, str]:
     """Parses a JSON string into an order dictionary."""
@@ -176,5 +181,5 @@ def _parse_order(payload: str) -> dict[str, str]:
     order: dict[str, str] = {}
     for key, value in raw.items():
         if isinstance(key, str) and isinstance(value, str):
-            order[key] = value # noqa: PERF403
+            order[key] = value  # noqa: PERF403
     return order

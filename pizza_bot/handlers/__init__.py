@@ -15,8 +15,8 @@ __all__ = [
     "PizzaDrinkHandler",
     "PizzaSizeHandler",
     "PizzaTypeHandler",
-    "UpdateLoggerHandler"
-    ]
+    "UpdateLoggerHandler",
+]
 
 
 def get_handlers(clock: Clock) -> list[Handler]:

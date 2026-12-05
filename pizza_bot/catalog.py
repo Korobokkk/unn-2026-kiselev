@@ -36,11 +36,7 @@ def inline_keyboard(
     options: tuple[tuple[str, str], ...],
 ) -> dict[str, list[list[dict[str, str]]]]:
     """Inline keyboard function."""
-    return {
-        "inline_keyboard": [
-            [{"text": label, "callback_data": slug}] for slug, label in options
-        ]
-    }
+    return {"inline_keyboard": [[{"text": label, "callback_data": slug}] for slug, label in options]}
 
 
 def choice(options: tuple[tuple[str, str], ...], slug: str | None) -> str | None:

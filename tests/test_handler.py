@@ -5,9 +5,9 @@ from typing import Any
 
 from .fake import Fake
 
-from new_bot.handlers.handler import HandlerStatus
-from new_bot.handlers.message_text import MessageTextHandler
-from new_bot.messenger import Messenger
+from echo_bot.handlers.handler import HandlerStatus
+from echo_bot.handlers.message_text import MessageTextHandler
+from echo_bot.messenger import Messenger
 
 
 class MessageTextHandlerTest(unittest.TestCase):

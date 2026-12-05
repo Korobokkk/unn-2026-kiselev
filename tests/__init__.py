@@ -1,1 +1,1 @@
-"""Init module for new_bot tests."""
+"""Init module for echo_bot tests."""

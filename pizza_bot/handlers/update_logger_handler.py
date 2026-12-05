@@ -7,14 +7,15 @@ from pizza_bot.messenger import Messenger
 from pizza_bot.storage import Storage
 from pizza_bot.handlers.handlers import Handler, HandlerStatus
 
+
 class UpdateLoggerHandler(Handler):
     """UpdateLoggerHandler."""
 
     def __init__(self, clock: Clock) -> None:
         """Init UpdateLoggerHandler class."""
-        self._clock=clock
+        self._clock = clock
 
-    def can_handle(self, update: dict[str, Any], state: str | None) -> bool: # noqa: ARG002
+    def can_handle(self, update: dict[str, Any], state: str | None) -> bool:  # noqa: ARG002
         """Check if the handler can handle the update."""
         return True
 

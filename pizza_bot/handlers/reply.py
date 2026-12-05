@@ -1,4 +1,5 @@
 """Reply functions file."""
+
 import logging
 import urllib.error
 
@@ -10,6 +11,8 @@ from pizza_bot.storage import Storage
 from pizza_bot.telegram_update import callback_message_id, callback_query_id, chat_id
 
 logger = logging.getLogger(__name__)
+
+
 def send_menu(
     messenger: Messenger,
     chat_id: int,
@@ -43,6 +46,7 @@ def drop_keyboard(update: dict[str, Any], messenger: Messenger) -> None:
 
         raise
 
+
 def acknowledge(update: dict[str, Any], messenger: Messenger) -> None:
     """Acknowledge callback query."""
     query_id = callback_query_id(update)
@@ -59,6 +63,7 @@ def acknowledge(update: dict[str, Any], messenger: Messenger) -> None:
             return
 
         raise
+
 
 def remembered_order(storage: Storage, telegram_user_id: int) -> dict[str, str]:
     """Remembered order function."""

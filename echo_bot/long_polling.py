@@ -3,8 +3,8 @@
 import logging
 import time
 
-from new_bot.dispatcher import Dispatcher
-from new_bot.messenger import Messenger
+from echo_bot.dispatcher import Dispatcher
+from echo_bot.messenger import Messenger
 
 RETRY_DELAY = 5
 

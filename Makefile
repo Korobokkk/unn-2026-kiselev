@@ -1,6 +1,6 @@
-IMAGE=pizza_bot:latest
-CONTAINER=pizza_bot
-ENV=pizza_bot/.env
+IMAGE=aiogram_async:latest
+CONTAINER=aiogram_async
+ENV=aiogram_async/.env
 
 .PHONY: install build run stop logs ruff-cs-check ruff-linter-check mypy-check test pre-commit
 
@@ -26,10 +26,10 @@ logs:
 
 
 ruff-cs-check:
-	uv run ruff format echo_bot pizza_bot tests/
+	uv run ruff format echo_bot pizza_bot aiogram_async tests/
 
 ruff-linter-check:
-	uv run ruff check echo_bot pizza_bot tests/
+	uv run ruff check echo_bot pizza_bot aiogram_async tests/
 
 mypy-check:
 	uv run mypy

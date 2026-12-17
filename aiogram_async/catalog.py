@@ -1,4 +1,6 @@
-"""Catalog pizza."""
+"""Order states, menus and receipt formatting."""
+
+type Options = tuple[tuple[str, str], ...]
 
 WAITING_FOR_PIZZA_TYPE = "waiting_for_pizza_type"
 WAITING_FOR_PIZZA_SIZE = "waiting_for_pizza_size"
@@ -9,7 +11,7 @@ PIZZA_PROMPT = "Выберите пиццу"
 SIZE_PROMPT = "Выберите размер"
 DRINK_PROMPT = "Выберите напиток"
 
-PIZZAS: tuple[tuple[str, str], ...] = (
+PIZZAS: Options = (
     ("margherita", "Маргарита"),
     ("pepperoni", "Пепперони"),
     ("four_cheese", "Четыре сыра"),
@@ -17,13 +19,13 @@ PIZZAS: tuple[tuple[str, str], ...] = (
     ("napoletano", "Неаполетано"),
 )
 
-SIZES: tuple[tuple[str, str], ...] = (
+SIZES: Options = (
     ("small", "Маленькая (25 см)"),
     ("medium", "Средняя (33 см)"),
     ("large", "Большая (40 см)"),
 )
 
-DRINKS: tuple[tuple[str, str], ...] = (
+DRINKS: Options = (
     ("juice", "Сок"),
     ("mors", "Морс"),
     ("tea", "Чай"),
@@ -32,21 +34,16 @@ DRINKS: tuple[tuple[str, str], ...] = (
 )
 
 
-def inline_keyboard(
-    options: tuple[tuple[str, str], ...],
-) -> dict[str, list[list[dict[str, str]]]]:
-    """Inline keyboard function."""
+MENUS: dict[str, tuple[str, Options]] = {
+    WAITING_FOR_PIZZA_TYPE: (PIZZA_PROMPT, PIZZAS),
+    WAITING_FOR_PIZZA_SIZE: (SIZE_PROMPT, SIZES),
+    WAITING_FOR_DRINK: (DRINK_PROMPT, DRINKS),
+}
+
+
+def inline_keyboard(options: Options) -> dict[str, list[list[dict[str, str]]]]:
+    """Build one inline button per row."""
     return {"inline_keyboard": [[{"text": label, "callback_data": slug}] for slug, label in options]}
-
-
-def choice(options: tuple[tuple[str, str], ...], slug: str | None) -> str | None:
-    """Choice function."""
-    if slug is None:
-        return None
-    for value, _label in options:
-        if value == slug:
-            return value
-    return None
 
 
 def format_order(order: dict[str, str]) -> str:
@@ -59,7 +56,7 @@ def format_order(order: dict[str, str]) -> str:
     )
 
 
-def _label(options: tuple[tuple[str, str], ...], slug: str) -> str:
+def _label(options: Options, slug: str) -> str:
     """Label function."""
     for value, label in options:
         if value == slug:
